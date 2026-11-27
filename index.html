@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Izquierda Socialista Hurlingham - Prensa y Propuestas</title>
+    <style>
+        :root {
+            --rojo-principal: #e30613;
+            --rojo-oscuro: #b0040e;
+            --negro: #1a1a1a;
+            --gris-fondo: #f2f2f2;
+            --gris-borde: #dddddd;
+            --blanco: #ffffff;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Helvetica Neue', Arial, sans-serif; }
+        body { background-color: var(--gris-fondo); color: #222; line-height: 1.5; scroll-behavior: smooth; }
+
+        /* Barra superior */
+        .top-bar { background: var(--negro); color: #ccc; font-size: 0.85rem; padding: 0.4rem 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+        .top-bar a { color: var(--blanco); text-decoration: none; margin-left: 12px; font-weight: bold; }
+        .top-bar a:hover { color: var(--rojo-principal); }
+
+        /* Cabecera con Ambos Logos y Botón */
+        .header-main { background: var(--blanco); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid var(--rojo-principal); flex-wrap: wrap; gap: 1rem; }
+        .logos-grupo { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; flex: 1; }
+        .logo-area { display: flex; flex-direction: column; align-items: flex-start; }
+        .logo-area span { font-size: 0.85rem; color: #222; font-weight: 800; text-transform: uppercase; margin-top: 4px; letter-spacing: 0.5px; }
+        .banner-uitci { max-height: 82px; width: auto; max-width: 100%; border: 1px solid #ccc; display: block; object-fit: contain; }
+
+        .btn-sumate-header { background: var(--rojo-principal); color: var(--blanco); padding: 0.8rem 1.3rem; text-decoration: none; font-weight: 800; text-transform: uppercase; border-radius: 3px; font-size: 0.9rem; white-space: nowrap; }
+        .btn-sumate-header:hover { background: var(--rojo-oscuro); }
+
+        /* Menú de Navegación */
+        nav { background: var(--rojo-principal); padding: 0 5%; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        nav ul { list-style: none; display: flex; flex-wrap: wrap; }
+        nav ul li a { display: block; color: var(--blanco); text-decoration: none; padding: 0.85rem 1.1rem; font-weight: bold; text-transform: uppercase; font-size: 0.83rem; border-right: 1px solid rgba(255,255,255,0.15); }
+        nav ul li a:hover { background: var(--negro); }
+
+        /* Contenedor Principal */
+        .container { max-width: 1200px; margin: 1.5rem auto; padding: 0 15px; display: grid; grid-template-columns: 2.3fr 1fr; gap: 1.5rem; }
+
+        /* Noticia Destacada Principal */
+        .noticia-principal { background: var(--blanco); border: 1px solid var(--gris-borde); margin-bottom: 1.5rem; }
+        .noticia-principal img { width: 100%; height: 420px; object-fit: contain; background: #1a1a1a; display: block; }
+        .noticia-principal .contenido { padding: 1.5rem; }
+        .etiqueta { background: var(--rojo-principal); color: var(--blanco); padding: 3px 8px; font-size: 0.75rem; font-weight: bold; text-transform: uppercase; display: inline-block; margin-bottom: 0.6rem; }
+        .noticia-principal h2 { font-size: 1.8rem; margin-bottom: 0.8rem; line-height: 1.2; }
+        .noticia-principal h2 a { color: var(--negro); text-decoration: none; }
+        .noticia-principal h2 a:hover { color: var(--rojo-principal); }
+
+        /* Grilla de 3 Columnas */
+        .titulo-bloque { background: var(--negro); color: var(--blanco); padding: 0.6rem 1rem; font-size: 1rem; text-transform: uppercase; font-weight: bold; border-left: 5px solid var(--rojo-principal); margin-bottom: 1rem; }
+        .grid-noticias { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-bottom: 2rem; }
+        .card-noticia { background: var(--blanco); border: 1px solid var(--gris-borde); display: flex; flex-direction: column; }
+        .card-noticia img { width: 100%; height: 180px; object-fit: cover; object-position: top; background: #444; display: block; }
+        .card-noticia .info { padding: 1rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .card-noticia h3 { font-size: 1.05rem; margin: 0.4rem 0; line-height: 1.3; }
+        .card-noticia h3 a { color: var(--negro); text-decoration: none; }
+        .card-noticia h3 a:hover { color: var(--rojo-principal); }
+        .card-noticia p { font-size: 0.88rem; color: #555; }
+        .link-leer { display: inline-block; margin-top: 0.8rem; color: var(--rojo-principal); font-weight: bold; text-decoration: none; font-size: 0.85rem; text-transform: uppercase; }
+        .link-leer:hover { text-decoration: underline; }
+
+        /* Sección Nuestras Propuestas (4 Láminas en orden) */
+        .seccion-propuestas { background: var(--blanco); border: 1px solid var(--gris-borde); padding: 1.5rem; margin-bottom: 2rem; }
+        .seccion-propuestas .intro-propuestas { margin-bottom: 1.2rem; font-size: 0.95rem; color: #333; }
+        .grid-laminas { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+        .lamina-item { border: 2px solid var(--negro); background: #fff; overflow: hidden; text-align: center; }
+        .lamina-item img { width: 100%; height: auto; display: block; transition: transform 0.2s; }
+        .lamina-item a:hover img { transform: scale(1.01); }
+        .lamina-pie { background: var(--negro); color: var(--blanco); padding: 0.5rem; font-size: 0.82rem; font-weight: bold; text-transform: uppercase; }
+
+        /* Columna Lateral (Sidebar) */
+        .sidebar .widget { background: var(--blanco); border: 1px solid var(--gris-borde); padding: 1.2rem; margin-bottom: 1.5rem; }
+        .banner-semanario { background: var(--negro) !important; color: var(--blanco); text-align: center; }
+        .banner-semanario h4 { color: var(--rojo-principal); font-size: 1.3rem; text-transform: uppercase; margin-bottom: 0.5rem; }
+        .banner-semanario .portada-diario { background: #333; height: 220px; margin: 0.8rem 0; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px solid var(--blanco); font-weight: bold; padding: 1rem; gap: 0.4rem; }
+
+        /* Widget Local Partidario */
+        .info-local p { font-size: 0.95rem; margin-bottom: 0.5rem; color: #222; }
+        .btn-mapa { display: inline-block; margin-top: 0.5rem; background: var(--negro); color: var(--blanco); padding: 0.5rem 1rem; text-decoration: none; font-size: 0.85rem; font-weight: bold; border-radius: 2px; }
+        .btn-mapa:hover { background: var(--rojo-principal); }
+
+        /* Formulario de Adhesión en Sidebar */
+        .form-adhesion label { display: block; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.2rem; margin-top: 0.7rem; }
+        .form-adhesion input, .form-adhesion select, .form-adhesion textarea { width: 100%; padding: 0.6rem; border: 1px solid #bbb; border-radius: 2px; font-size: 0.9rem; }
+        .form-adhesion .check-legal { display: flex; gap: 0.5rem; margin-top: 0.8rem; font-size: 0.78rem; color: #444; }
+        .form-adhesion .check-legal input { width: auto; margin-top: 2px; }
+        .btn-enviar { background: var(--rojo-principal); color: var(--blanco); border: none; width: 100%; padding: 0.8rem; font-weight: bold; text-transform: uppercase; margin-top: 1rem; cursor: pointer; font-size: 0.95rem; }
+        .btn-enviar:hover { background: var(--rojo-oscuro); }
+
+        /* Footer con bloque Nahuel Moreno a la izquierda */
+        footer { background: var(--negro); color: #ccc; padding: 2.5rem 5%; margin-top: 2rem; border-top: 5px solid var(--rojo-principal); font-size: 0.9rem; }
+        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center; }
+        .footer-moreno { display: flex; align-items: center; gap: 1rem; text-align: left; }
+        .footer-moreno img { width: 95px; height: auto; border: 2px solid var(--blanco); display: block; }
+        .footer-moreno-texto p { font-weight: bold; color: var(--blanco); margin-bottom: 0.25rem; }
+        .footer-moreno-texto a { color: #ff6b74; text-decoration: none; font-weight: bold; }
+        .footer-moreno-texto a:hover { text-decoration: underline; }
+        .footer-info { text-align: center; }
+        footer .direccion-footer { color: var(--blanco); font-weight: bold; margin-top: 0.6rem; font-size: 1rem; }
+
+        @media (max-width: 950px) {
+            .container { grid-template-columns: 1fr; }
+            .grid-noticias, .grid-laminas { grid-template-columns: 1fr; }
+            .noticia-principal img { height: 320px; }
+            .banner-uitci { max-height: 65px; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .footer-moreno { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra Superior -->
+    <div class="top-bar">
+        <span>Izquierda Socialista en el Frente de Izquierda Unidad - Hurlingham</span>
+        <div>
+            <span>Contacto:</span>
+            <a href="https://wa.me/5491162588523" target="_blank">WhatsApp: 11 6258-8523</a>
+            <a href="https://www.izquierdasocialista.org.ar/2020/index.php" target="_blank">Web Nacional</a>
+        </div>
+    </div>
+
+    <!-- Cabecera Principal con Logo IS + Banner UIT-CI -->
+    <header class="header-main">
+        <div class="logos-grupo">
+            <div class="logo-area">
+                <svg width="260" height="62" viewBox="0 0 380 88" xmlns="http://www.w3.org/2000/svg" style="max-width: 100%; height: auto;">
+                    <rect x="2" y="2" width="84" height="84" fill="#e30613"/>
+                    <circle cx="23" cy="18" r="6.5" fill="#ffffff"/>
+                    <rect x="17" y="30" width="12" height="46" fill="#ffffff"/>
+                    <text x="36" y="76" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="76" fill="#ffffff">S</text>
+                    <text x="102" y="42" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="38" letter-spacing="-1" fill="#e30613">izquierda</text>
+                    <text x="102" y="78" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="38" letter-spacing="-1" fill="#e30613">socialista</text>
+                </svg>
+                <span>Regional Hurlingham • Villa Santos Tesei • W. C. Morris</span>
+            </div>
+
+            <a href="https://www.izquierdasocialista.org.ar/2020/index.php" target="_blank" title="UIT-CI - Cuarta Internacional">
+                <img src="Acto-Internacionalista-UITCI-1280-x-250-px-3.jpg" alt="IX° Congreso Mundial UIT-CI" class="banner-uitci">
+            </a>
+        </div>
+
+        <a href="#formulario-adhesion" class="btn-sumate-header">¡Sumate y dejá tu adhesión!</a>
+    </header>
+
+    <!-- Menú de Secciones -->
+    <nav>
+        <ul>
+            <li><a href="#">Inicio</a></li>
+            <li><a href="https://www.izquierdasocialista.org.ar/2020/index.php" target="_blank">Izquierda Socialista Nacional</a></li>
+            <li><a href="#nuestras-propuestas">Nuestras Propuestas</a></li>
+            <li><a href="#sindical">Sindical</a></li>
+            <li><a href="https://www.izquierdasocialista.org.ar/2020/index.php/publicaciones/isadora-mujeres-en-lucha" target="_blank">Isadora Mujeres</a></li>
+            <li><a href="#local-partidario">Nuestro Local</a></li>
+            <li><a href="#formulario-adhesion">Adhesiones</a></li>
+        </ul>
+    </nav>
+
+    <!-- Cuerpo Principal -->
+    <div class="container">
+        
+        <!-- COLUMNA IZQUIERDA -->
+        <main>
+            <!-- Noticia Principal con nueva imagen central -->
+            <article class="noticia-principal">
+                <img src="k2.items.cache.8c4ffd07ea6c39f28dc9a6af279c3e8b_Mnsp-344.jpg" alt="Sumate a Izquierda Socialista - Movilización">
+                <div class="contenido">
+                    <span class="etiqueta">Hurlingham</span>
+                    <h2><a href="#nuestras-propuestas">Organizando a las y los trabajadores, la juventud y los vecinos de Hurlingham, Tesei y Morris</a></h2>
+                    <p>Desde Izquierda Socialista en el Frente de Izquierda Unidad impulsamos mesas de difusión, movilizaciones, asambleas y acompañamiento a cada reclamo salarial, educativo y barrial del distrito.</p>
+                </div>
+            </article>
+
+            <!-- Grilla de 3 Cuadros -->
+            <div class="titulo-bloque">Actividad y Programa</div>
+            <div class="grid-noticias">
+                <article class="card-noticia" id="sindical">
+                    <a href="https://www.izquierdasocialista.org.ar/2020/index.php/ruben-pollo-sobrero" target="_blank" title='Rubén "Pollo" Sobrero'>
+                        <img src="pollo-sobrero.jpg" alt='Rubén "Pollo" Sobrero'>
+                    </a>
+                    <div class="info">
+                        <div>
+                            <span class="etiqueta">Sindical</span>
+                            <h3><a href="https://www.izquierdasocialista.org.ar/2020/index.php/ruben-pollo-sobrero" target="_blank">Rubén "Pollo" Sobrero — Sindical</a></h3>
+                            <p>Acompañamos los reclamos de auxiliares, docentes, municipales y trabajadores fabriles de la zona.</p>
+                        </div>
+                        <a href="https://www.izquierdasocialista.org.ar/2020/index.php/ruben-pollo-sobrero" target="_blank" class="link-leer">Ver espacio sindical &rarr;</a>
+                    </div>
+                </article>
+
+                <!-- 2do Cuadro: Isadora Mujeres en Lucha -->
+                <article class="card-noticia" id="mujeres">
+                    <a href="https://www.izquierdasocialista.org.ar/2020/index.php/publicaciones/isadora-mujeres-en-lucha" target="_blank" title="Isadora Mujeres en Lucha">
+                        <img src="isadora.jpg" alt="Isadora Mujeres en Lucha">
+                    </a>
+                    <div class="info">
+                        <div>
+                            <span class="etiqueta">Isadora</span>
+                            <h3><a href="https://www.izquierdasocialista.org.ar/2020/index.php/publicaciones/isadora-mujeres-en-lucha" target="_blank">Isadora Mujeres en Lucha</a></h3>
+                            <p>Boletines y publicaciones por presupuesto real contra la violencia de género, refugios y derechos.</p>
+                        </div>
+                        <a href="https://www.izquierdasocialista.org.ar/2020/index.php/publicaciones/isadora-mujeres-en-lucha" target="_blank" class="link-leer">Ver Isadora Mujeres &rarr;</a>
+                    </div>
+                </article>
+
+                <!-- 3er Cuadro: Nuestras Propuestas -->
+                <article class="card-noticia" style="border-top: 3px solid var(--rojo-principal);">
+                    <img src="propuesta1.webp" alt="Nuestras Propuestas - La salida es la izquierda" style="object-position: top;">
+                    <div class="info">
+                        <div>
+                            <span class="etiqueta">Programa</span>
+                            <h3>Nuestras Propuestas para salir de la crisis</h3>
+                            <p>Empleo, salarios y jubilaciones, no pago de la deuda al FMI, salud, educación, vivienda y transporte.</p>
+                        </div>
+                        <a href="#nuestras-propuestas" class="link-leer">Ver las 4 láminas completas &rarr;</a>
+                    </div>
+                </article>
+            </div>
+
+            <!-- SECCIÓN COMPLETA: NUESTRAS PROPUESTAS (Láminas 1, 2, 3 y 4 en orden) -->
+            <section class="seccion-propuestas" id="nuestras-propuestas">
+                <div class="titulo-bloque">Nuestras Propuestas: La salida es la izquierda</div>
+                <p class="intro-propuestas">
+                    Conocé las principales medidas por las que luchamos desde Izquierda Socialista en el Frente de Izquierda Unidad. <strong>Hacé clic sobre cada hoja para abrirla y leerla en tamaño completo:</strong>
+                </p>
+
+                <div class="grid-laminas">
+                    <div class="lamina-item">
+                        <a href="propuesta1.webp" target="_blank" title="Abrir Hoja 1 en tamaño completo">
+                            <img src="propuesta1.webp" alt="Propuesta 1: Empleo, Salarios, Jubilaciones y No a la deuda externa">
+                        </a>
+                        <div class="lamina-pie">1. Empleo, Salarios y Deuda Externa</div>
+                    </div>
+
+                    <div class="lamina-item">
+                        <a href="propuesta2.webp" target="_blank" title="Abrir Hoja 2 en tamaño completo">
+                            <img src="propuesta2.webp" alt="Propuesta 2: Salud, Educación, Vivienda, Ambiente y Banca">
+                        </a>
+                        <div class="lamina-pie">2. Salud, Educación, Vivienda y Ambiente</div>
+                    </div>
+
+                    <div class="lamina-item">
+                        <a href="propuesta3.webp" target="_blank" title="Abrir Hoja 3 en tamaño completo">
+                            <img src="propuesta3.webp" alt="Propuesta 3: Privatizadas, Transporte, Mujeres, Sindicatos e Impuestos">
+                        </a>
+                        <div class="lamina-pie">3. Transporte, Mujeres, Derechos e Impuestos</div>
+                    </div>
+
+                    <div class="lamina-item">
+                        <a href="propuestga4.webp" target="_blank" title="Abrir Hoja 4 en tamaño completo">
+                            <img src="propuestga4.webp" alt="Propuesta 4: Por una Argentina Socialista y Solidaridad Internacional">
+                        </a>
+                        <div class="lamina-pie">4. Argentina Socialista y Comités del FIT-U</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- COLUMNA DERECHA: ADHESIONES, LOCAL PARTIDARIO Y SEMANARIO -->
+        <aside class="sidebar">
+            
+            <!-- Formulario de Adhesión -->
+            <div class="widget" id="formulario-adhesion" style="border-top: 5px solid var(--rojo-principal);">
+                <div class="titulo-bloque" style="margin-bottom: 0.8rem;">Dejá tu Adhesión</div>
+                <p style="font-size: 0.85rem; color: #444;">Sumá tu apoyo a Izquierda Socialista Hurlingham o dejanos tu mensaje.</p>
+                
+                <form class="form-adhesion" action="https://formspree.io/f/TU_CODIGO_AQUI" method="POST">
+                    <label for="nombre">Nombre y Apellido *</label>
+                    <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre completo">
+
+                    <label for="localidad">Localidad / Barrio *</label>
+                    <select id="localidad" name="localidad" required>
+                        <option value="">Seleccioná tu localidad...</option>
+                        <option value="Hurlingham Centro">Hurlingham Centro</option>
+                        <option value="Villa Santos Tesei">Villa Santos Tesei</option>
+                        <option value="William C. Morris">William C. Morris</option>
+                        <option value="Otro distrito">Otro distrito / Zona Oeste</option>
+                    </select>
+
+                    <label for="contacto">WhatsApp o Email *</label>
+                    <input type="text" id="contacto" name="contacto" required placeholder="Ej: 11 1234-5678">
+
+                    <label for="tipo">¿Cómo querés participar?</label>
+                    <select id="tipo" name="tipo">
+                        <option value="adhesion">Dejar mensaje de adhesión / apoyo</option>
+                        <option value="afiliacion">Quiero afiliarme</option>
+                        <option value="militancia">Sumarme a militar / mesas / fiscalizar</option>
+                        <option value="periodico">Recibir El Socialista Digital</option>
+                    </select>
+
+                    <label for="mensaje">Mensaje de adhesión *</label>
+                    <textarea id="mensaje" name="mensaje" rows="3" required placeholder="Escribí acá tu mensaje de apoyo..."></textarea>
+
+                    <div class="check-legal">
+                        <input type="checkbox" id="legal" required>
+                        <label for="legal" style="margin:0; font-weight:normal;">Acepto que Izquierda Socialista Hurlingham me contacte (Ley 25.326).</label>
+                    </div>
+
+                    <button type="submit" class="btn-enviar">Enviar Adhesión</button>
+                </form>
+            </div>
+
+            <!-- Bloque Local Partidario -->
+            <div class="widget info-local" id="local-partidario" style="border-top: 5px solid var(--negro);">
+                <div class="titulo-bloque" style="margin-bottom: 0.8rem;">Nuestro Local</div>
+                <p><strong>Dirección:</strong><br>Av. Vergara 2221<br>Villa Santos Tesei (CP 1688)<br>Partido de Hurlingham</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Av.+Vergara+2221+Villa+Tesei+1688" target="_blank" class="btn-mapa">Ver ubicación en el mapa</a>
+            </div>
+
+            <!-- Banner El Socialista N° 640 -->
+            <div class="widget banner-semanario">
+                <h4>El Socialista</h4>
+                <p style="font-size: 0.85rem;">Periódico semanal de Izquierda Socialista</p>
+                <a href="https://www.izquierdasocialista.org.ar/2020/index.php/blog/elsocialista/itemlist/category/867-el-socialista-n-640" target="_blank" class="portada-diario" style="text-decoration: none; color: var(--blanco);">
+                    <span>EL SOCIALISTA</span>
+                    <span style="color: var(--rojo-principal); font-size: 1.4rem;">N° 640</span>
+                    <span style="font-size: 0.8rem; color: #ccc;">Edición Semanal</span>
+                </a>
+                <a href="https://www.izquierdasocialista.org.ar/2020/index.php/blog/elsocialista/itemlist/category/867-el-socialista-n-640" target="_blank" class="btn-sumate-header" style="display:block; text-align:center;">Leer Edición N° 640</a>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-moreno">
+                <a href="http://www.nahuelmoreno.org/" target="_blank" title="Nahuel Moreno">
+                    <img src="nahuel-moreno.jpg" alt="Nahuel Moreno">
+                </a>
+                <div class="footer-moreno-texto">
+                    <p>Nahuel Moreno</p>
+                    <a href="http://www.nahuelmoreno.org/" target="_blank">www.nahuelmoreno.org</a>
+                </div>
+            </div>
+
+            <div class="footer-info">
+                <p><strong>IZQUIERDA SOCIALISTA HURLINGHAM</strong> — Frente de Izquierda y de Trabajadores Unidad</p>
+                <p class="direccion-footer">Local Partidario: Av. Vergara 2221 - Villa Santos Tesei - CP 1688</p>
+                <p style="margin-top: 0.5rem; font-size: 0.8rem;">Hurlingham • Villa Santos Tesei • William C. Morris — &copy; 2026</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
