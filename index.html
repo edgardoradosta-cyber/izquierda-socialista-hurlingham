@@ -108,6 +108,11 @@
             .banner-uitci { max-height: 65px; }
             .footer-grid { grid-template-columns: 1fr; text-align: center; }
             .footer-moreno { justify-content: center; }
+            .btn-sumate-header { width: 100%; text-align: center; white-space: normal; }
+            nav { padding: 0; }
+            nav ul { display: grid; grid-template-columns: repeat(2, 1fr); }
+            nav ul li:first-child { grid-column: 1 / -1; }
+            nav ul li a { padding: 0.8rem 0.75rem; font-size: 0.8rem; text-align: center; border-right: 1px solid rgba(255,255,255,0.15); border-bottom: 1px solid rgba(255,255,255,0.15); }
         }
     </style>
 </head>
@@ -250,8 +255,8 @@
                     </div>
 
                     <div class="lamina-item">
-                        <a href="propuestga4.webp" target="_blank" title="Abrir Hoja 4 en tamaño completo">
-                            <img src="propuestga4.webp" alt="Propuesta 4: Por una Argentina Socialista y Solidaridad Internacional">
+                        <a href="propuesta4.webp" target="_blank" title="Abrir Hoja 4 en tamaño completo">
+                            <img src="propuesta4.webp" alt="Propuesta 4: Por una Argentina Socialista y Solidaridad Internacional">
                         </a>
                         <div class="lamina-pie">4. Argentina Socialista y Comités del FIT-U</div>
                     </div>
@@ -267,7 +272,12 @@
                 <div class="titulo-bloque" style="margin-bottom: 0.8rem;">Dejá tu Adhesión</div>
                 <p style="font-size: 0.85rem; color: #444;">Sumá tu apoyo a Izquierda Socialista Hurlingham o dejanos tu mensaje.</p>
                 
-                <form class="form-adhesion" action="https://formspree.io/f/TU_CODIGO_AQUI" method="POST">
+                <form class="form-adhesion" action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="9b9c4d44-2f59-48de-a021-fef92f17fd1d">
+                    <input type="hidden" name="subject" value="Nueva adhesión - Izquierda Socialista Hurlingham">
+                    <!-- Honeypot antispam invisible -->
+                    <input type="checkbox" name="botcheck" style="display: none;">
+
                     <label for="nombre">Nombre y Apellido *</label>
                     <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre completo">
 
@@ -295,7 +305,7 @@
                     <textarea id="mensaje" name="mensaje" rows="3" required placeholder="Escribí acá tu mensaje de apoyo..."></textarea>
 
                     <div class="check-legal">
-                        <input type="checkbox" id="legal" required>
+                        <input type="checkbox" id="legal" name="acepto_contacto" value="Sí" required>
                         <label for="legal" style="margin:0; font-weight:normal;">Acepto que Izquierda Socialista Hurlingham me contacte (Ley 25.326).</label>
                     </div>
 
