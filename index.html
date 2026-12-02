@@ -75,7 +75,8 @@
         .sidebar .widget { background: var(--blanco); border: 1px solid var(--gris-borde); padding: 1.2rem; margin-bottom: 1.5rem; }
         .banner-semanario { background: var(--negro) !important; color: var(--blanco); text-align: center; }
         .banner-semanario h4 { color: var(--rojo-principal); font-size: 1.3rem; text-transform: uppercase; margin-bottom: 0.5rem; }
-        .banner-semanario .portada-diario { background: #333; height: 220px; margin: 0.8rem 0; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px solid var(--blanco); font-weight: bold; padding: 1rem; gap: 0.4rem; }
+        .banner-semanario .portada-diario { background: var(--blanco); margin: 0.8rem 0; display: block; border: 2px solid var(--blanco); overflow: hidden; }
+        .banner-semanario .portada-diario img { width: 100%; height: auto; display: block; }
 
         /* Widget Local Partidario */
         .info-local p { font-size: 0.95rem; margin-bottom: 0.5rem; color: #222; }
@@ -320,16 +321,14 @@
                 <a href="https://www.google.com/maps/search/?api=1&query=Av.+Vergara+2221+Villa+Tesei+1688" target="_blank" class="btn-mapa">Ver ubicación en el mapa</a>
             </div>
 
-            <!-- Banner El Socialista N° 640 -->
+            <!-- Banner El Socialista -->
             <div class="widget banner-semanario">
                 <h4>El Socialista</h4>
                 <p style="font-size: 0.85rem;">Periódico semanal de Izquierda Socialista</p>
-                <a href="https://www.izquierdasocialista.org.ar/2020/index.php/blog/elsocialista/itemlist/category/867-el-socialista-n-640" target="_blank" class="portada-diario" style="text-decoration: none; color: var(--blanco);">
-                    <span>EL SOCIALISTA</span>
-                    <span style="color: var(--rojo-principal); font-size: 1.4rem;">N° 640</span>
-                    <span style="font-size: 0.8rem; color: #ccc;">Edición Semanal</span>
+                <a href="https://www.izquierdasocialista.org.ar/2020/index.php/blog/elsocialista" target="_blank" class="portada-diario" title="El Socialista - Semanario">
+                    <img src="Logo-El-Socialista.jpg" alt="El Socialista - Publicación de Izquierda Socialista en el Frente de Izquierda - Semanario">
                 </a>
-                <a href="https://www.izquierdasocialista.org.ar/2020/index.php/blog/elsocialista/itemlist/category/867-el-socialista-n-640" target="_blank" class="btn-sumate-header" style="display:block; text-align:center;">Leer Edición N° 640</a>
+                <a href="https://www.izquierdasocialista.org.ar/2020/index.php/blog/elsocialista" target="_blank" class="btn-sumate-header" style="display:block; text-align:center;">Leer El Socialista</a>
             </div>
 
         </aside>
