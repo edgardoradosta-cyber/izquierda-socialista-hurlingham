@@ -28,6 +28,9 @@
         .logo-area span { font-size: 0.85rem; color: #222; font-weight: 800; text-transform: uppercase; margin-top: 4px; letter-spacing: 0.5px; }
         .banner-uitci { max-height: 82px; width: auto; max-width: 100%; border: 1px solid #ccc; display: block; object-fit: contain; }
 
+        .header-acciones { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+        .btn-noticias-header { background: var(--negro); color: var(--blanco); padding: 0.8rem 1.2rem; text-decoration: none; font-weight: 800; text-transform: uppercase; border-radius: 3px; font-size: 0.9rem; white-space: nowrap; }
+        .btn-noticias-header:hover { background: var(--rojo-principal); }
         .btn-sumate-header { background: var(--rojo-principal); color: var(--blanco); padding: 0.8rem 1.3rem; text-decoration: none; font-weight: 800; text-transform: uppercase; border-radius: 3px; font-size: 0.9rem; white-space: nowrap; }
         .btn-sumate-header:hover { background: var(--rojo-oscuro); }
 
@@ -40,17 +43,9 @@
         /* Contenedor Principal */
         .container { max-width: 1200px; margin: 1.5rem auto; padding: 0 15px; display: grid; grid-template-columns: 2.3fr 1fr; gap: 1.5rem; }
 
-        /* Noticia Destacada Principal */
-        .noticia-principal { background: var(--blanco); border: 1px solid var(--gris-borde); margin-bottom: 1.5rem; }
-        .noticia-principal img { width: 100%; height: 420px; object-fit: contain; background: #1a1a1a; display: block; }
-        .noticia-principal .contenido { padding: 1.5rem; }
-        .etiqueta { background: var(--rojo-principal); color: var(--blanco); padding: 3px 8px; font-size: 0.75rem; font-weight: bold; text-transform: uppercase; display: inline-block; margin-bottom: 0.6rem; }
-        .noticia-principal h2 { font-size: 1.8rem; margin-bottom: 0.8rem; line-height: 1.2; }
-        .noticia-principal h2 a { color: var(--negro); text-decoration: none; }
-        .noticia-principal h2 a:hover { color: var(--rojo-principal); }
-
         /* Grilla de 3 Columnas */
         .titulo-bloque { background: var(--negro); color: var(--blanco); padding: 0.6rem 1rem; font-size: 1rem; text-transform: uppercase; font-weight: bold; border-left: 5px solid var(--rojo-principal); margin-bottom: 1rem; }
+        .etiqueta { background: var(--rojo-principal); color: var(--blanco); padding: 3px 8px; font-size: 0.75rem; font-weight: bold; text-transform: uppercase; display: inline-block; margin-bottom: 0.6rem; }
         .grid-noticias { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-bottom: 2rem; }
         .card-noticia { background: var(--blanco); border: 1px solid var(--gris-borde); display: flex; flex-direction: column; }
         .card-noticia img { width: 100%; height: 180px; object-fit: cover; object-position: top; background: #444; display: block; }
@@ -105,11 +100,11 @@
         @media (max-width: 950px) {
             .container { grid-template-columns: 1fr; }
             .grid-noticias, .grid-laminas { grid-template-columns: 1fr; }
-            .noticia-principal img { height: 320px; }
             .banner-uitci { max-height: 65px; }
             .footer-grid { grid-template-columns: 1fr; text-align: center; }
             .footer-moreno { justify-content: center; }
-            .btn-sumate-header { width: 100%; text-align: center; white-space: normal; }
+            .header-acciones { width: 100%; flex-direction: column; }
+            .btn-noticias-header, .btn-sumate-header { width: 100%; text-align: center; white-space: normal; }
             nav { padding: 0; }
             nav ul { display: grid; grid-template-columns: repeat(2, 1fr); }
             nav ul li:first-child { grid-column: 1 / -1; }
@@ -125,7 +120,7 @@
         <div>
             <span>Contacto:</span>
             <a href="https://wa.me/5491162588523" target="_blank">WhatsApp: 11 6258-8523</a>
-            <a href="https://www.izquierdasocialista.org.ar/2020/index.php" target="_blank">Web Nacional</a>
+            <a href="https://www.izquierdasocialista.org.ar/2020/index.php/blog" target="_blank">Web Nacional</a>
         </div>
     </div>
 
@@ -144,19 +139,22 @@
                 <span>Regional Hurlingham • Villa Santos Tesei • W. C. Morris</span>
             </div>
 
-            <a href="https://www.izquierdasocialista.org.ar/2020/index.php" target="_blank" title="UIT-CI - Cuarta Internacional">
+            <a href="https://www.izquierdasocialista.org.ar/2020/index.php/blog" target="_blank" title="UIT-CI - Cuarta Internacional">
                 <img src="Acto-Internacionalista-UITCI-1280-x-250-px-3.jpg" alt="IX° Congreso Mundial UIT-CI" class="banner-uitci">
             </a>
         </div>
 
-        <a href="#formulario-adhesion" class="btn-sumate-header">¡Sumate y dejá tu adhesión!</a>
+        <div class="header-acciones">
+            <a href="https://www.izquierdasocialista.org.ar/2020/index.php/blog" target="_blank" class="btn-noticias-header">Noticias</a>
+            <a href="#formulario-adhesion" class="btn-sumate-header">¡Sumate y dejá tu adhesión!</a>
+        </div>
     </header>
 
     <!-- Menú de Secciones -->
     <nav>
         <ul>
             <li><a href="#">Inicio</a></li>
-            <li><a href="https://www.izquierdasocialista.org.ar/2020/index.php" target="_blank">Izquierda Socialista Nacional</a></li>
+            <li><a href="https://www.izquierdasocialista.org.ar/2020/index.php/blog" target="_blank">Izquierda Socialista Nacional</a></li>
             <li><a href="#nuestras-propuestas">Nuestras Propuestas</a></li>
             <li><a href="#sindical">Sindical</a></li>
             <li><a href="https://www.izquierdasocialista.org.ar/2020/index.php/publicaciones/isadora-mujeres-en-lucha" target="_blank">Isadora Mujeres</a></li>
@@ -170,16 +168,6 @@
         
         <!-- COLUMNA IZQUIERDA -->
         <main>
-            <!-- Noticia Principal con nueva imagen central -->
-            <article class="noticia-principal">
-                <img src="k2.items.cache.8c4ffd07ea6c39f28dc9a6af279c3e8b_Mnsp-344.jpg" alt="Sumate a Izquierda Socialista - Movilización">
-                <div class="contenido">
-                    <span class="etiqueta">Hurlingham</span>
-                    <h2><a href="#nuestras-propuestas">Organizando a las y los trabajadores, la juventud y los vecinos de Hurlingham, Tesei y Morris</a></h2>
-                    <p>Desde Izquierda Socialista en el Frente de Izquierda Unidad impulsamos mesas de difusión, movilizaciones, asambleas y acompañamiento a cada reclamo salarial, educativo y barrial del distrito.</p>
-                </div>
-            </article>
-
             <!-- Grilla de 3 Cuadros -->
             <div class="titulo-bloque">Actividad y Programa</div>
             <div class="grid-noticias">
